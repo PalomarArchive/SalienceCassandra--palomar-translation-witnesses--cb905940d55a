@@ -16,8 +16,8 @@ classification:
   arxiv:
   - math.CO
   msc2020:
-  - 05E18
-  - 20K01
+  - '05E18'
+  - '20K01'
 sources:
 - title: Three binary observations certify four-arm spiral alignment
   authors:

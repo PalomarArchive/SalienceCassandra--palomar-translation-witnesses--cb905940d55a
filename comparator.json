@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TwoSubgroup.three_tests",
+    "TwoSubgroup.sharp_three",
+    "TwoSubgroup.one_test",
+    "GuardedPattern.alignment",
+    "GuardedPattern.minimal",
+    "GuardedPattern.crossing_model"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

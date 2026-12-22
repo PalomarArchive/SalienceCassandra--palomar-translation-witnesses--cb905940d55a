@@ -1,0 +1,158 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsfonts,amssymb,amsthm}
+\usepackage[letterpaper,top=0.95in,bottom=0.94in,left=1in,right=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{booktabs,tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142C40}
+\definecolor{accent}{HTML}{126764}
+\definecolor{muted}{HTML}{495F71}
+\definecolor{copper}{HTML}{A94625}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,pdfauthor={Cassandra Gustafson}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 0.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.17}
+\renewcommand{\headrulewidth}{.45pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{accent}ELASTIC MATHEMATICS}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}\running}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Cassandra Gustafson\quad /\quad 22 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\newcommand{\paper}[2]{\hypersetup{pdftitle={#1}}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}#1\par}
+\vspace{2pt}{\sffamily\color{muted}Cassandra Gustafson\enspace $\cdot$\enspace Independent researcher\par}
+\vspace{4pt}{\small\textbf{\color{accent}Abstract.} #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\addvspace{9pt}{\sffamily\large\bfseries\color{accent}#1\par}\nobreak\vspace{-1pt}}
+\newcommand{\stmt}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\prooftext}{\textit{Proof.}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\captionnote}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\disclosure}{\par\addvspace{9pt}\hrule\vspace{4pt}{\footnotesize\color{muted}\textbf{Contributions.} Cassandra Gustafson directed the research through natural language. OpenAI models developed the mathematical arguments, examples, Lean code and exposition. No independent human peer review or historical priority is claimed.\par}}
+\newcommand{\refcard}{G. Cardona, A. Mir, F. Rossell\'o, L. Rotger and D. S\'anchez. Cophenetic metrics for phylogenetic trees, after Sokal and Rohlf. \textit{BMC Bioinformatics} 14, 3 (2013). \href{https://doi.org/10.1186/1471-2105-14-3}{doi:10.1186/1471-2105-14-3}.}
+\newcommand{\refhof}{T. Hofmann and A. Oertel. Fast ultrametric matrix-vector multiplication. \href{https://arxiv.org/abs/2201.00017}{arXiv:2201.00017} (2021).}
+\newcommand{\commonfig}{\begin{tikzpicture}[x=0.79cm,y=0.66cm,semithick,draw=ink,every node/.style={font=\small}]
+\draw (0,0)--(1,1)--(2,0) (1,1)--(2.5,2)--(4,1)--(3,0) (4,1)--(5,0);
+\foreach \a/\b in {0/0,1/1,2/0,2.5/2,4/1,3/0,5/0}\fill[accent] (\a,\b) circle(2pt);
+\foreach \a/\b in {0/0,2/1,3/2,5/3}\node[below] at (\a,0){$\b$};
+\end{tikzpicture}}
+\raggedbottom
+\newcommand{\running}{TRANSLATION WITNESSES\quad /\quad ADDITIVE GROUPS}
+\begin{document}
+\paper{Sharp binary witnesses for translates of subgroup unions}{Let $H$ and $K$ be incomparable subgroups of an abelian group $G$. A test asks whether a chosen point lies in a translate of $H\cup K$. We classify the minimum number of binary tests that certify equality with the reference set. Three positive tests always suffice. Negative answers reduce this minimum in exactly two types of geometry. In particular, a full $3\times3$ quotient grid admits a two-miss certificate, whereas the same grid inside a larger ambient group requires three tests. A second criterion proves sharpness for a four-family periodic pattern arising from spiral crossings.}
+\sect{1\quad A witness problem}
+Write $S=H\cup K$, $P=H\cap K$, and $L=H+K$. A probe at $p$ agrees with the reference for shift $s$ if $p+s\in S$ precisely when $p\in S$. A witness is a finite set of probes for which agreement implies $S+s=S$. We seek the smallest witness size $w(S)$.
+
+In finite groups this is the witness-set problem of Kushilevitz, Linial, Rabinovich and Saks [1] for the incidence vectors of the distinct translates. Translation symmetry gives all vectors in this family the same witness size. The observer certifies one specified translate. Distinguishing every pair with a single fixed set of probes is a separate task.
+
+\stmt{Classification}Put $a=|H/P|$ and $b=|K/P|$. Both are at least two. The following cases are disjoint and exhaustive, including infinite groups.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$w(S)$ & Condition\\\midrule
+$1$ & $a=b=2$ and $L=G$\\
+$2$ & $\min(a,b)=2$ outside the first case, or $a=b=3$ and $L=G$\\
+$3$ & $a,b\ge3$ and $\bigl(a\ge4\text{ or } b\ge4\text{ or }L\ne G\bigr)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sect{2\quad The period and the upper bound}
+\stmt{Theorem 1}For any $x\in H\setminus K$ and $y\in K\setminus H$, the points $0,x,y$ form a witness. The period subgroup of $S$ is $P$.
+
+\prooftext Every element of $P$ preserves both subgroups. If all three probes give hits, then $s\in H$ or $s\in K$. In the first case $y+s$ cannot lie in $H$, so it belongs to $K$ and $s\in K$. In the other case use $x+s$ symmetrically. Every period gives all three hits.\done
+
+Passing to $G/P$ now makes zero the only period. Within it, $L/P$ identifies with the direct product $H/P\times K/P$ by addition. Here $S/P$ is the union of the coordinate axes. All points outside this grid are misses.
+\newpage
+\sect{3\quad When two tests fail}
+\stmt{Theorem 2}Every pair of locations, including coincident points, admits a matching nonperiod shift exactly in the third row of the classification.
+
+\prooftext Work in the quotient just described. Suppose $a,b\ge3$. If a pair includes a hit, choose a coordinate axis containing it and shift along that axis. A second hit on the same axis stays a hit. A hit on the other axis can be shifted to another hit by a different argument. For two hits $p,q$ the shift $-(p+q)$ exchanges their negatives. If $p+q=0$ the hits lie together on an axis and a nonzero shift on it works. If the second point is a miss, at most one shift on the chosen axis can bring it onto the other axis. At least two nonzero shifts are available.
+
+For two misses and a side of size at least four, each point forbids at most one shift along that side. Three nonzero candidates suffice. When both sides have size three and $L\ne G$, a point outside the grid stays outside under every grid shift. If either miss is outside, at most one grid miss needs to be kept off the axes. If both are inside, any shift outside $L/P$ moves both out. Thus every pair fails in the third row.
+
+Conversely, if $a=2$, take $x$ the nonzero first coordinate and $y$ any nonzero second coordinate. Probe $(x,0)$ and $(x,y)$. The second must stay a miss. The first coordinate of the shift must therefore be zero. The hit at $(x,0)$ then forces the other coordinate to vanish. A shift outside the grid would lose the hit. The argument for $b=2$ is symmetric.
+
+Finally suppose $a=b=3$ and $L=G$. Write the two nonzero elements of each factor as $i,j$ and $k,\ell$. The probes $(i,k)$ and $(j,\ell)$ both miss. Preserving these misses forbids both nonzero shifts in each coordinate. Only zero remains.\done
+\begin{center}
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\foreach \x/\n/\lab in {0/2/one miss,7/3/two misses,15/4/three hits}{
+\begin{scope}[xshift={\x*0.5cm}]
+\foreach \i in {1,...,\n}{\foreach \j in {1,...,\n}{
+\draw[muted!45] (\i,\j) rectangle +(1,1);
+\ifnum\i=1\fill[accent!23] (\i+.05,\j+.05) rectangle +(.9,.9);\else
+\ifnum\j=1\fill[accent!23] (\i+.05,\j+.05) rectangle +(.9,.9);\fi\fi}}
+\node[font=\small\sffamily] at (1+\n/2,.3) {\lab};
+\ifnum\n=2\fill[copper] (2.5,2.5) circle(3pt);\fi
+\ifnum\n=3\fill[copper] (2.5,2.5) circle(3pt) (3.5,3.5) circle(3pt);\fi
+\ifnum\n=4\fill[copper] (1.5,1.5) circle(3pt) (1.5,3.5) circle(3pt) (3.5,1.5) circle(3pt);\fi
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\captionnote{Figure 1. Minimum witnesses on three full square grids. Shading marks the union of the axes. The dots specify the only locations tested. The two smaller witnesses use negative answers.}
+\newpage
+\sect{4\quad The one-test case}
+\stmt{Theorem 3}A single test suffices precisely when $a=b=2$ and $L=G$.
+
+\prooftext In the quotient a hit cannot be unique, since $S/P$ contains the origin and a nonzero point on each axis. A miss works precisely when it is the only miss. Inside the grid the misses are pairs with both coordinates nonzero. There is exactly one such pair if and only if each factor has just two elements. Any point outside the grid gives an additional miss.\done
+
+No empty witness works, since the two subgroups are incomparable and the period subgroup is proper. The three theorems therefore prove the entire classification.
+\sect{5\quad Why the ambient group matters}
+Take $G=(\mathbb Z/3\mathbb Z)^2$ and the coordinate axes. Two diagonal misses identify the reference. Embed the same axes in $G'=G\times\mathbb Z/2\mathbb Z$ at last coordinate zero. The old probes still give the same reference answers. Every shift with last coordinate one preserves both misses, and Theorem 2 rules out every other two-test strategy as well. The minimum rises from two to three with no change to the supported set inside its original plane.
+
+A second example comes from a periodic observation problem [2]. Consider two crossing families in the cyclic group $\mathbb Z/360\mathbb Z$, the multiples of $45$ and of $24$. Their intersection consists of zero, and the sizes are $8$ and $15$. Thus $0,45,24$ are optimal for this two-family pattern, even with negative answers allowed. The earlier four-arm spiral has two additional families, of steps $20$ and $36$. Adding families changes which translates match. Theorem 2 alone no longer applies. We develop a second criterion that directly handles the four families together.
+\sect{6\quad Beyond two subgroups}
+Let $S$ now be an arbitrary subset of an abelian group. We distinguish two kinds of information. Two designated subgroups will detect a surviving translation in stages. Independently, local periods of subsets of $S$ will protect one positive answer while the other probe stays negative. This separates the upper bound from the issue of whether arbitrary pairs, including negative answers, can do better.
+
+All that follows takes place in an additive group. No metric, choice of coordinates or continuity assumption enters the argument. This matters for finite periodic patterns, where taking a sufficiently small displacement may be impossible.
+\newpage
+\sect{7\quad A sufficient criterion for three tests}
+\stmt{Theorem 4 (alignment)}Let $H,K\subseteq S$ be subgroups. Write $P=H\cap K$ and assume translation by each element of $P$ preserves $S$. Choose $x\in H$ and $y\in K$. Assume both conditions below.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Some subgroup $A$ contains $S\setminus H$ and excludes $x$.
+\item For every $z\in S\setminus K$, some subgroup $B_z$ contains $H$ and $z$ and excludes $y$.
+\end{itemize}
+Then the tests $0,x,y$ all hit after shift $s$ precisely when $s\in P$, and $P$ is the period subgroup.
+
+\prooftext If $s\notin H$, then $s,x+s$ both lie outside $H$. If both hit, subtracting them puts $x$ in $A$, a contradiction. Thus $s\in H$. If $z=y+s$ hits outside $K$, subtracting $s$ inside $B_z$ gives $y\in B_z$, another contradiction. Therefore $s\in K$. Conversely all shifts in $P$ preserve the three hits, and every period must preserve them.\done
+
+\stmt{Theorem 5 (minimality)}Keep Theorem 4's hypotheses. Suppose further that
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item $S$ is closed under negation and doubling.
+\item At every miss $p$ there is some $a\notin P$ for which both $p+a$ and $p-a$ miss.
+\item Each hit $p$ belongs to a set $T\subseteq S$ preserved by translation by some $a$, with $a,2a\notin P$. There is a subgroup $L_T$ containing $S\setminus T$ with $a\notin L_T$.
+\end{enumerate}
+Then every pair of locations admits a matching shift outside $P$.
+
+\prooftext For a hit $p$ and a miss $q$, both $p+a$ and $p+2a$ hit. Neither $q+a$ nor $q+2a$ belongs to $T$ by invariance. If both hit, their difference puts $a$ in $L_T$, impossible. One of the two shifts therefore works.
+
+For equal answers the shift $-(p+q)$ sends the points to their exchanged negatives. It works unless $p+q\in P$. In that case two misses are negatives modulo $P$ and the symmetric displacements in condition 2 give a common shift. For two hits with $p\notin P$, shift by $p$. The new points are $2p$ and $p+q$, both hits. If $p\in P$ then $q\in P$ as well. Apply condition 3 at zero to obtain a hit $a\notin P$, which translates both to hits.\done
+
+The hypotheses ask for local structure of the support and its complement. They do not require testing all pairs of locations. The criterion is sufficient. The two-subgroup classification above is exact.
+\newpage
+\sect{8\quad Four families of crossing indices}
+\stmt{Theorem 6 (periodic crossing model)}Consider the following discrete set of indices, with all shifts and probes in $\mathbb Z$.
+\[
+ S=20\mathbb Z\cup24\mathbb Z\cup36\mathbb Z\cup45\mathbb Z .
+\]
+The period subgroup is $360\mathbb Z$. The three probes $0,45,24$ certify exactly those shifts. Every pair of integer probes permits a false match, including pairs whose reference readings are negative.
+
+\prooftext Take $H=45\mathbb Z$, $K=24\mathbb Z$, $x=45$, $y=24$. The intersection is $360\mathbb Z$ and preserves all four families. For Theorem 4 use $A=4\mathbb Z$. A hit outside $K$ is divisible by 5 or by 9. In these two cases choose $B_z=5\mathbb Z$ or $9\mathbb Z$, respectively. Both contain $H$ and exclude 24.
+
+For Theorem 5, closure under negation and doubling is immediate. At a miss $p$, choose $a=90$ when $12\mid p$ and $a=180$ otherwise. In the first case adding or subtracting 90 breaks divisibility by four and preserves nondivisibility by 45. In the second case 180 is divisible by 20, 36 and 45, and divisibility of $p\pm180$ by 24 would require $12\mid p$. Thus both displacements remain misses. Finally the following choices cover $S$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Invariant subset $T$ & Translation $a$ & Subgroup $L_T$\\\midrule
+$36\mathbb Z\cup24\mathbb Z$ &72&$5\mathbb Z$\\
+$20\mathbb Z$ &20&$3\mathbb Z$\\
+$45\mathbb Z$ &45&$4\mathbb Z$\\\bottomrule\end{tabular}
+\end{center}
+In each row the outside families lie in $L_T$, which excludes $a$. Neither $a$ nor $2a$ is a period in $360\mathbb Z$. This proves the claim.\done
+
+\sect{9\quad Formal statements and geometric scope}
+In \texttt{TwoSubgroup}, Theorems 1--3 are \texttt{three\_tests}, \texttt{sharp\_three} and \texttt{one\_test}. The size predicates exhibit distinct coset representatives. In \texttt{GuardedPattern}, Theorems 4--6 are \texttt{alignment}, \texttt{minimal} and \texttt{crossing\_model}. All six are proved in Lean.
+
+The integer pattern comes from the index calculation in [2]. Its 360 residue classes contain 40 hits. The three positive tests leave 40, then 8, then 1 possible shift modulo 360. Those counts are illustrative. The earlier continuous score theorem uses real probes and a separate geometric reduction. This development proves the discrete application together with two general results about translations.
+\sect{References}
+{\small [1] E. Kushilevitz, N. Linial, Y. Rabinovich and M. Saks. Witness sets for families of binary vectors. \textit{J. Combin. Theory Ser. A} 73 (1996), 376--380. \href{https://doi.org/10.1016/S0097-3165(96)80015-X}{doi:10.1016/S0097-3165(96)80015-X}.\par
+[2] C. Gustafson. \href{https://github.com/SalienceCassandra/palomar-elastic-spiral/tree/1a6b8603f0b3a211ab3a67a4070c4914e385c531}{Three binary observations certify four-arm spiral alignment}. Lean source, commit \texttt{1a6b8603}, 2026. See the crossing indices in the README.}
+\disclosure
+\end{document}

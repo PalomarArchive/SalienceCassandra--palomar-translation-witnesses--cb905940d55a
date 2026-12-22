@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp binary witnesses for translates of subgroup unions
+  description: For two incomparable subgroups H and K of an abelian group, we classify the minimum
+    number of binary membership tests that certify a translate of their union. The minimum is
+    one, two or three according to the two indices over the intersection and whether H+K fills
+    the ambient group. A second criterion for subsets with local translation symmetries yields
+    an exact three-test result for the union of the multiples of 20, 24, 36 and 45 in the integers.
+  authors:
+  - Cassandra Gustafson
+  responsible_maintainers:
+  - Cassandra Gustafson
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05E18
+  - 20K01
+sources:
+- title: Three binary observations certify four-arm spiral alignment
+  authors:
+  - Cassandra Gustafson
+  type: other
+  location: README crossing indices and Solution.lean, valid, sieve and two_bits_fail
+  relationship: adapts
+  note: The motivating arithmetic pattern and reference probes come from this earlier geometric
+    work. The present paper develops a group classification, a separate general criterion and
+    an integer proof using both hits and misses.
+  id: https://github.com/SalienceCassandra/palomar-elastic-spiral/tree/1a6b8603f0b3a211ab3a67a4070c4914e385c531
+- title: Witness sets for families of binary vectors
+  authors:
+  - Eyal Kushilevitz
+  - Nathan Linial
+  - Yuri Rabinovich
+  - Michael Saks
+  type: paper
+  location: Journal of Combinatorial Theory A 73 (1996), 376–380
+  relationship: background
+  note: Source for the witness-set question for finite binary families.
+  id: https://doi.org/10.1016/S0097-3165(96)80015-X
+status:
+  scope: The first three statements assume H and K each have an element outside the other. For
+    the next two theorems the set S is an arbitrary subset of an abelian group satisfying the
+    exact algebraic hypotheses below. The reference answers are known, and the observer tests
+    a common translation. All pairs of locations include repeated probes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TwoSubgroup.three_tests
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: TwoSubgroup.sharp_three
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: TwoSubgroup.one_test
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: GuardedPattern.alignment
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: GuardedPattern.minimal
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: GuardedPattern.crossing_model
+    file: Solution.lean
+    sorry_count: 0
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    framework: ChatGPT
+    tool_setup: Prior natural-language research and source material.
+    prompting_notes: Develop examples and investigate which observations retain structural information.
+  - method: agent
+    models:
+    - OpenAI GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean and Mathlib v4.37.1, Lake Comparator, Python, LaTeX.
+    prompting_notes: When can negative answers reduce the number of probes needed to recognize
+      a periodic pattern? Develop precise general statements and verify the correspondence between
+      specifications and proofs.
+  notes: Cassandra Gustafson directed this research through natural language. OpenAI models
+    generated the mathematical arguments, examples, Lean statements and proofs, and manuscript
+    text. Earlier conversations used ChatGPT, with exact model versions not fully recorded.
+    No independent human peer review or claim of historical priority.
+fidelity:
+  divergences: The last statement concerns all integer shifts and integer locations for a periodic
+    index pattern. It does not reprove the geometric reduction for real positions, the real-valued
+    score or the entire earlier result. The general criterion is sufficient, whereas the classification
+    is exact for two incomparable subgroups. No minimum for simultaneous identification of every
+    translate by one fixed code is asserted.
+review:
+  status: unchecked
+  notes: No independent human peer review. Verification of the formal statements does not assess
+    priority.
+alignment:
+  statements:
+  - source: paper.tex, Theorem 1
+    lean: TwoSubgroup.three_tests
+    module: Solution
+    status: proved
+    note: For x in H outside K and y in K outside H, three hits at 0, x and y characterize the
+      shifts in P, which are precisely all periods.
+  - source: paper.tex, Theorem 2
+    lean: TwoSubgroup.sharp_three
+    module: Solution
+    status: proved
+    note: Every pair admits a nonperiod match exactly when both quotient sides have at least
+      three elements and either one has at least four or the subgroup sum is proper. The predicates
+      three and four give explicit distinct representatives, including zero.
+  - source: paper.tex, Theorem 3
+    lean: TwoSubgroup.one_test
+    module: Solution
+    status: proved
+    note: A single test works exactly for the full two-by-two grid. Together with the preceding
+      two equivalences, the remaining cases have minimum two.
+  - source: paper.tex, Theorem 4
+    lean: GuardedPattern.alignment
+    module: Solution
+    status: proved
+    note: Assume H and K lie inside S, every element of their intersection P is a period, x
+      lies in H and y in K. A subgroup contains S outside H but excludes x. For each z in S
+      outside K a subgroup contains H and z but excludes y. The hits at 0, x, y then characterize
+      P and so do all-position agreements.
+  - source: paper.tex, Theorem 5
+    lean: GuardedPattern.minimal
+    module: Solution
+    status: proved
+    note: In addition, require closure under negation and doubling, a symmetric pair of misses
+      around each miss at a displacement outside P, and a local condition at each hit. The hit
+      must lie in a subset T of S invariant under a step a with a and twice a outside P. All
+      hits outside T must lie in a subgroup excluding a. Under these assumptions every two tests
+      admit a nonperiod match.
+  - source: paper.tex, Theorem 6
+    lean: GuardedPattern.crossing_model
+    module: Solution
+    status: proved
+    note: For the four families of multiples, the period subgroup consists of multiples of 360,
+      the probes 0, 45, 24 suffice, and every pair of integer probes permits a false match.
+acknowledgements: Lean, Mathlib, Lake, Comparator, NanoDa, con-ron and Palomar contributors.
+related_formalizations:
+- id: https://github.com/SalienceCassandra/palomar-elastic-spiral/tree/1a6b8603f0b3a211ab3a67a4070c4914e385c531
+  relationship: adapts
+  note: Earlier Lean proof on four real slopes. This self-contained development extracts its
+    crossing indices and places the discrete observation problem in an additive-group setting.
